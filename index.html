@@ -29,7 +29,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 #view.hit{cursor:pointer}#view.drag{cursor:grabbing}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#0000 56%,#050a06b8)}
 #wait{position:absolute;left:0;right:0;top:25%;text-align:center;color:#fbf3dd;font-size:20px;pointer-events:none}
-#mini{position:absolute;right:-16px;top:12px;width:92px;border:0;padding:5px 5px 9px;background:#fff;box-shadow:0 4px 10px #0007;rotate:5deg;z-index:2;transition:rotate .2s}#mini:hover{rotate:1deg}#mini img{display:block;width:100%;height:auto}#top #name>div:last-child{padding-right:84px}@media(min-width:861px) and (max-width:1080px){#mini{width:64px;right:-12px;top:-8px}#top #name>div:last-child{padding-right:24px}#name h1{font-size:30px!important}}
 #poster{position:absolute;inset:0;pointer-events:none;transition:opacity .9s}#poster.gone{opacity:0}#poster img{width:100%;height:100%;object-fit:cover;display:block}.pic1 #wait{top:auto;bottom:92px;font-size:16px;text-shadow:0 1px 4px #000;animation:soft 1.2s ease-in-out infinite alternate}@keyframes soft{from{opacity:.55}}.pic1 #waitart{display:none}
 #wait svg{display:block;margin:0 auto 6px;height:130px;width:auto}
 #hint{position:absolute;left:0;right:0;bottom:78px;text-align:center;color:#fbf3dd;text-shadow:0 1px 6px #000,0 0 3px #000;font-size:15px;pointer-events:none;padding:0 16px}
@@ -139,7 +138,7 @@ body:not([data-at=forest]) #name{display:none}body:not([data-at=forest]) #chap{w
 <div id="sky"><i class="dk"></i><i class="nt"></i></div><canvas id="view" aria-hidden="true"></canvas><picture id="poster"><source media="(max-width:860px)" srcset="forest-tall.webp"><img src="forest-wide.webp" alt="" fetchpriority="high"></picture><script>if(!/^(#forest)?$/.test(location.hash)||/noposter/.test(location.search))document.getElementById("poster").remove();else document.documentElement.classList.add("pic1")</script><div id="vig"></div>
 <div id="turn" role="status"><div>Please turn your phone upright<small>This pop-up book needs a taller page.</small></div></div>
 <main>
-<div id="top"><div class="note" id="name"><div class="leaf torn"></div><!--catface--><div class="tape"></div><button id="mini" aria-label="About me"><img src="farah-small.jpg" alt="Farah Song" width="240" height="260"></button><div><h1>Farah Song</h1><p>Computer science student at Columbia. I build AI tools, and I test what they say.</p></div></div>
+<div id="top"><div class="note" id="name"><div class="leaf torn"></div><!--catface--><div class="tape"></div><div><h1>Farah Song</h1><p>Computer science student at Columbia. I build AI tools, and I test what they say.</p></div></div>
 <div class="note" id="chap"><div class="leaf torn"></div><div class="tape"></div><div><small></small><h2></h2><button id="read">Read this page</button></div></div></div>
 <p id="wait" role="status"><span id="waitart"></span><span id="waittext">Opening the book</span></p>
 <p id="hint" hidden></p>
@@ -519,8 +518,7 @@ let act=playFor;
 /* ---------- Notes and navigation ---------- */
 const all=Object.values(cards).flatMap(c=>c.t.map(t=>t[0]));let opened='welcome',panel=innerWidth>860,cur=0;
 const show=id=>{opened=id;all.forEach(k=>$('#'+k).hidden=k!==id);$$('#tabs button').forEach(t=>{const on=t.dataset.show===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});$$('.tag[data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===id));$('#work').scrollTop=0};
-let wantMe=false;$('#mini').onclick=()=>{wantMe=true;$('#tabs').dataset.for='';go(ids.indexOf('studio'));setPanel(true);setTimeout(()=>wantMe=false,300)};
-const fillCard=()=>{const c=cards[ids[cur]];if(!c||$('#tabs').dataset.for===ids[cur])return;$('#tabs').dataset.for=ids[cur];{const q=stops[cur];$('#hi').innerHTML=pic(q[2],q[3])}$('#work h2').textContent=c.h;$('#tabs').innerHTML=c.t.map(([k,n])=>`<button role="tab" id="t-${k}" data-show="${k}" aria-controls="${k}">${n}</button>`).join('');$('#tabs').hidden=c.t.length<2;$('#madeby').hidden=ids[cur]!=='studio';show(wantMe&&ids[cur]==='studio'?'me':c.t[0][0])};
+const fillCard=()=>{const c=cards[ids[cur]];if(!c||$('#tabs').dataset.for===ids[cur])return;$('#tabs').dataset.for=ids[cur];{const q=stops[cur];$('#hi').innerHTML=pic(q[2],q[3])}$('#work h2').textContent=c.h;$('#tabs').innerHTML=c.t.map(([k,n])=>`<button role="tab" id="t-${k}" data-show="${k}" aria-controls="${k}">${n}</button>`).join('');$('#tabs').hidden=c.t.length<2;$('#madeby').hidden=ids[cur]!=='studio';show(c.t[0][0])};
 const setPanel=v=>{panel=v;const on=!!cards[ids[cur]];$('#note').classList.toggle('off',!(on&&v));document.body.classList.toggle('reading',on&&v);$('#read').textContent=v?'Close the note':'Read this page'};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-show]');if(b){show(b.dataset.show);setPanel(true);act(b.dataset.show)}});
 $('#tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const t=cards[ids[cur]].t,id=t[(t.findIndex(a=>a[0]===opened)+(e.key==='ArrowRight'?1:t.length-1))%t.length][0];show(id);$('#t-'+id).focus()}});
