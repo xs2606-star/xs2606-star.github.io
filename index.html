@@ -10,6 +10,11 @@
 @font-face{font-family:Gaegu;font-weight:700;font-display:swap;src:url(gaegu-latin-700.woff2) format('woff2')}
 @font-face{font-family:Delius;font-weight:400;font-display:swap;src:url(delius-latin-400.woff2) format('woff2')}
 
+@font-face{font-family:Gaegu;font-weight:400;font-display:swap;src:url(zh-head.woff2) format('woff2');size-adjust:88%;unicode-range:U+2018-201F,U+2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Gaegu;font-weight:700;font-display:swap;src:url(zh-head.woff2) format('woff2');size-adjust:88%;unicode-range:U+2018-201F,U+2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Delius;font-weight:400;font-display:swap;src:url(zh-body.woff2) format('woff2');unicode-range:U+2018-201F,U+2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+:lang(zh-CN) #welcome h3{white-space:pre-line}
+
 /* Old card, ink and olive wash on a dark table. The deer's red scarf is the accent. */
 :root{--ink:#35231a;--soft:#6a5140;--paper:#fffdf8;--plum:#7a559c;--red:#b23322;--olive:#5b6f3c}
 *{box-sizing:border-box;min-width:0}
@@ -55,7 +60,8 @@ body:not([data-at=forest]) #name{display:none}body:not([data-at=forest]) #chap{w
 .tag:hover::before{background:#fff}
 .tag[aria-pressed=true]{color:#fff}.tag[aria-pressed=true]::before{background:var(--red)}
 .tag small{font-size:16px;font-weight:400;margin-left:6px;color:var(--soft)}
-#note{right:3%;top:32px;bottom:92px;width:min(36%,440px);display:flex;transition:transform .45s,opacity .45s}
+#lang{position:absolute;right:3%;top:12px;z-index:5}#lang button{border:0;background:none;color:var(--ink);font:700 19px/1 Gaegu,Delius,cursive;cursor:pointer}#langb{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 16px;border-radius:20px;background:#fcf7ea!important;box-shadow:0 4px 10px #0007}#langb svg{transition:rotate .2s}#langb[aria-expanded=true] svg{rotate:180deg}#langm{position:absolute;right:0;top:46px;min-width:132px;padding:6px;border-radius:14px;background:#fffdf8;box-shadow:0 6px 18px #0009;display:grid;gap:4px}#langm[hidden]{display:none}#langm button{height:44px;padding:0 14px;border-radius:10px;text-align:left}#langm button:hover{background:#f3ecfb}#langm [aria-checked=true]{background:#e4daf3}
+#note{right:3%;top:68px;bottom:92px;width:min(36%,440px);display:flex;transition:transform .45s,opacity .45s}
 #note.off{transform:translateX(112%);opacity:0;visibility:hidden}
 #work{position:relative;flex:1;overflow-y:auto;margin:12px 6px 12px 0;padding:18px 20px 18px 28px;scrollbar-width:thin;scrollbar-color:#c9a86a #0000}
 #hi svg{display:block;width:46px;height:42px;overflow:visible}#head h2{flex:1}#head{display:flex;gap:12px;align-items:center;border-bottom:2px dashed #b9976299;padding-bottom:10px}
@@ -125,7 +131,7 @@ body:not([data-at=forest]) #name{display:none}body:not([data-at=forest]) #chap{w
  #note{left:0;right:0;width:auto;top:auto;bottom:0;height:54%}#note.off{transform:translateY(110%)}
  #work{margin:10px 0 0;padding:14px 20px 90px}#work h2{font-size:31px}
  body:not([data-at=forest]) #name,body.reading #top,body.reading #hint{display:none}
- #top{left:12px;top:80px;gap:14px;width:min(300px,calc(100vw - 30px))}#name h1{font-size:34px}#top .note>div:last-child{padding:14px 18px 10px}#chap{width:190px}#chap h2{font-size:26px}#tools{left:50%;top:12px}#note{height:56%}
+ #top{left:12px;top:80px;gap:14px;width:min(300px,calc(100vw - 30px))}#name h1{font-size:34px}#top .note>div:last-child{padding:14px 18px 10px}#chap{width:190px}#chap h2{font-size:26px}#tools{left:12px;translate:none;top:12px;gap:7px}#tod{gap:7px}#tod button,#sound{width:46px;height:46px}#lang{right:12px;top:15px}#note{height:56%}
  body.reading #nav{bottom:0;padding-top:22px;padding-bottom:14px;background:linear-gradient(#0000,var(--paper) 24px)}
  .tag{font-size:17px;padding:5px 10px}.tag small{font-size:15px}}
 @media(max-width:480px){#nav{gap:4px;padding:0 6px}#nav ol{gap:3px}#nav li button{padding:4px 7px}#nav li svg{height:24px;width:24px}#nav .go{width:40px;min-height:46px}#nav li [aria-current] span{display:none}}
@@ -230,6 +236,7 @@ body:not([data-at=forest]) #name{display:none}body:not([data-at=forest]) #chap{w
 
   </div>
 </div>
+<div id="lang"><button id="langb" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span>English</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 1.500L6 6L10.500 1.500"/></svg></button><div id="langm" role="menu" hidden><button role="menuitemradio" data-lang="en" lang="en" aria-checked="true">English</button><button role="menuitemradio" data-lang="zh" lang="zh-CN" aria-checked="false">中文</button></div></div>
 <div id="tools"><div id="tod" role="group" aria-label="Time of day">
 <button data-tod="day" aria-label="Day"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="5.600" fill="#edc25c"/><path d="M15 3V6.500M15 23.500V27M3 15H6.500M23.500 15H27M6.500 6.500L9 9M21 21L23.500 23.500M6.500 23.500L9 21M21 9L23.500 6.500" stroke="#e5a851" stroke-width="2.400" stroke-linecap="round"/></svg></button>
 <button data-tod="dusk" aria-label="Dusk"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 6.500A8.500 8.500 0 0 0 15 23.500Z" fill="#c8b8e2"/><path d="M15 6.500A8.500 8.500 0 0 1 15 23.500Z" fill="#9277bd"/></svg></button>
@@ -246,6 +253,68 @@ body:not([data-at=forest]) #name{display:none}body:not([data-at=forest]) #chap{w
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)');
+const ZH={
+"Farah Song":"Farah Song","Computer science student at Columbia. I build AI tools, and I test what they say.":"哥伦比亚大学计算机专业学生。我做 AI 工具，也会认真检查 AI 说得对不对。",
+"Read this page":"读这一页","Close the note":"收起便签","Opening the book":"正在打开这本书","See more":"看更多",
+"The 3D book cannot open here. Use the buttons below to read each page.":"这里打不开 3D 书。用下面的按钮也可以读每一页。",
+"Please turn your phone upright":"请把手机竖过来","This pop-up book needs a taller page.":"这本立体书要竖着看。",
+"Forest":"森林","My workshop":"我的工作室","Trading post":"小集市","School camp":"校园营地","Mailbox":"信箱","The trading post":"小集市","The mailbox":"信箱",
+"Fawnsong Hollow":"小鹿歌谷","Two internships":"两段实习",
+"about me, AI projects":"关于我、AI 项目","internships":"实习经历","schools and club":"学校和社团","say hi":"打个招呼",
+"about me, two AI projects":"关于我、两个 AI 项目","two internships":"两段实习","my schools and my club":"我的学校和社团","questions and links":"问答和联系方式",
+"Pick a house on the path. Drag to look around.":"点路上的小房子，拖动可以看四周。",
+"Pick the headset, the clothes or the armchair. Drag to look around.":"点头盔、衣服或者扶手椅，拖动可以看四周。",
+"Pick the counter or the letter slots. Drag to look around.":"点柜台或者信件格，拖动可以看四周。",
+"Pick the tent or the table. Drag to look around.":"点帐篷或者桌子，拖动可以看四周。",
+"Pick the mailbox or the desk. Drag to look around.":"点信箱或者书桌，拖动可以看四周。",
+"VR interview":"VR 面试","Outfit agent":"穿搭助手","About me":"关于我","Heshou":"Heshou","Apexus Tech":"Apexus Tech","My schools":"我的学校","Women in CS":"女生计算机社","Ask me about":"可以问我","Find me":"找到我",
+"Hi, I'm Farah. Welcome to my little forest.":"你好，我是 Farah。\n欢迎来到我的小森林。",
+"Fawnsong Hollow is a pop-up book about my work. Fawn for the deer, Song for me.":"小鹿歌谷是一本立体书，讲我做过的事。小鹿负责带路，“歌”是我的姓 Song。",
+"Each house on the path holds one part of it. Follow the deer and me, or pick a page here. My cat plays on every page.":"路上每座小房子里都有一部分故事。跟着小鹿和我走，或者直接在这里选一页。每一页都有我的小猫在玩。",
+"computer science student":"计算机系学生","builder, cat person":"爱动手，爱猫",
+"I talk with people first. Then I build. Then I test it, most of all when AI helped write it.":"我会先和人聊，再动手做，然后认真测试。AI 帮忙写的部分，测得最仔细。",
+"studies":"在读","computer science at Columbia":"哥伦比亚大学，计算机科学","before":"之前","DePauw University":"迪堡大学（DePauw）","builds":"做过","a VR interview coach, an outfit agent":"VR 面试教练、穿搭助手","codes with":"写代码用","Claude Code":"Claude Code","led":"带过","a computer science club for women":"女生计算机社团","lives with":"同住的","one cream cat":"一只奶油色小猫",
+"curious":"好奇","builder":"爱动手","asks first":"先问清楚","tests a lot":"反复测试","cat person":"猫派",
+"VR interview simulator":"VR 面试模拟器","Columbia Language Resource Center. Part time, December 2026 to now. Still in progress.":"哥伦比亚大学语言资源中心。兼职，2026 年 12 月至今，还在做。",
+"Students practice Chinese job interviews out loud with an AI interviewer. It is designed for 200+ students a year in Columbia's Chinese program. I set the scope together with faculty.":"学生戴上头盔，开口用中文和 AI 面试官练习求职面试。它为哥大中文项目每年 200 多名学生设计，做什么、不做什么由我和老师一起定。",
+"2 days":"2 天","to a prototype with 3 interview stages and 10 features":"做出原型，有 3 个面试环节和 10 个功能","19%":"19%","less time before the interviewer's first sound":"面试官开口前的等待时间缩短",
+"WebXR, FastAPI, Ollama, Python, Meta Quest 3S":"WebXR, FastAPI, Ollama, Python, Meta Quest 3S",
+"House of Panache. Team project, four people.":"House of Panache，四人团队项目。","It builds outfits from the clothes you already own. Then it looks on Shopify for pieces that match.":"它先用你衣柜里已有的衣服搭配，再去 Shopify 上找能搭的单品。",
+"84%":"84%","less evaluation time, with a swappable fake client in place of real model calls":"评测时间缩短，用可替换的模拟客户端代替真实的模型调用","98%":"98%","less time to the first streamed event (p50)":"第一条流式结果的等待时间缩短（p50）",
+"Python, FastAPI, OpenAI API, React, TypeScript":"Python, FastAPI, OpenAI API, React, TypeScript","See the code on GitHub":"在 GitHub 上看代码",
+"An online buying system":"线上采购系统","Software Engineer Intern at Heshou. Beijing, May to September 2025.":"Heshou 软件工程实习生。北京，2025 年 5 月到 9 月。","I built an online procurement system out of microservices. Orders move on their own, like parcels on a belt.":"我用微服务搭了一套线上采购系统。订单自己往前走，就像传送带上的包裹。",
+"200+":"200+","suppliers with automated purchasing":"家供应商实现自动采购","35%":"35%","lower storage cost after I chose S3 Intelligent-Tiering":"存储成本下降，因为我选用了 S3 智能分层","GraphQL, Spring Boot, React, AWS":"GraphQL, Spring Boot, React, AWS",
+"Every call to the right place":"每通电话都找对人","Software Development Engineer Intern at Apexus Tech LLC. New York, July to September 2026.":"Apexus Tech LLC 软件开发工程师实习生。纽约，2026 年 7 月到 9 月。",
+"I used RabbitMQ to route customer calls. I also built live chat with automatic replies, and wrote 50+ Python tasks to evaluate large language models.":"我用 RabbitMQ 给客户来电分流，做了能自动回复的在线聊天，还写了 50 多个 Python 任务来评测大语言模型。",
+"30%":"30%","lower error rate in code written by AI":"AI 写的代码错误率下降","80%+":"80%+","test coverage with pytest":"pytest 测试覆盖率","RabbitMQ, Python, pytest, Selenium":"RabbitMQ, Python, pytest, Selenium",
+"Columbia University":"哥伦比亚大学","New York. Home of the Lions.":"纽约。吉祥物是狮子。","BS in Computer Science, 2025 to 2027. I graduate in May 2027.":"计算机科学理学学士，2025 到 2027 年。2027 年 5 月毕业。","Greencastle, Indiana. Home of the Tigers.":"印第安纳州格林卡斯尔。吉祥物是老虎。","Where I studied before Columbia.":"来哥大之前，我在这里读书。",
+"President, Women in Computer Science Club":"女生计算机社团主席","DePauw University, 2023 to 2025.":"迪堡大学，2023 到 2025 年。","I organized TigerHacks, a hackathon for beginners.":"我组织了 TigerHacks，一个面向新手的黑客松。","14 days":"14 天","of TigerHacks":"是 TigerHacks 的时长","3 events":"3 场活动","with 30 to 50 students at each one":"每场 30 到 50 名学生",
+"Good things to ask me":"可以问我这些","How did you build a VR interview prototype in 2 days?":"你怎么在 2 天里做出 VR 面试原型？","I agreed on the scope with faculty first. Then I built 3 interview stages with 10 features. It all runs locally, so there was nothing to subscribe to.":"我先和老师商量好做什么，再做出 3 个面试环节和 10 个功能。全部在本地运行，不需要订阅任何服务。",
+"How did you cut the voice wait by 19%?":"你怎么把语音等待时间缩短 19%？","I stopped waiting for the whole answer. Speech is made one sentence at a time, and it plays while the next sentence is being made.":"我不再等整段回答。语音一句一句生成，前一句在播放时，下一句已经在生成了。",
+"How do you test code written by AI?":"你怎么测试 AI 写的代码？","With real tests. At Apexus I reached 80%+ coverage with pytest, and the error rate in AI-written code went down 30%. On the outfit agent, 4 new adversarial tests try to break it. All of them passed.":"用真正的测试。在 Apexus，我用 pytest 做到 80% 以上的覆盖率，AI 写的代码错误率下降了 30%。穿搭助手有 4 个新的对抗测试，专门想办法弄坏它，全部通过。",
+"Find me here":"在这里找到我","Write to me on LinkedIn, or look at my code.":"在 LinkedIn 上给我写信，或者看看我的代码。","LinkedIn":"LinkedIn","GitHub":"GitHub","I write code with Claude Code.":"我用 Claude Code 写代码。",
+"Look inside":"看看里面","How TigerHacks worked":"TigerHacks 怎么办的",
+"You speak":"你开口说","A student answers out loud, in Chinese, inside the headset.":"学生戴着头盔，用中文大声回答。","AI replies":"AI 回应","A model runs on a local machine through Ollama. No paid subscription.":"模型通过 Ollama 在本地电脑上运行，不用付费订阅。","It gets a voice":"变成声音","Speech is made sentence by sentence.":"语音一句一句生成。","You hear it":"你听到","Each sentence plays as soon as it is made, so the wait is shorter.":"每句话一生成就播放，所以等得更短。",
+"Your closet":"你的衣柜","It starts with the clothes you already own.":"从你已有的衣服开始。","Pick a tool":"选工具","The agent chooses from 8 tools.":"助手从 8 个工具里选。","Find a match":"找搭配","It searches products on Shopify through MCP.":"它通过 MCP 搜索 Shopify 上的商品。","Check it":"检查","Inputs are filtered and outputs are checked. All 4 new adversarial tests passed.":"输入会过滤，输出会检查。4 个新的对抗测试全部通过。",
+"Web page":"网页","The part people see is made with React.":"大家看到的部分是用 React 做的。","GraphQL API":"GraphQL API","It passes requests between the page and the services. I built it with Spring Boot.":"它在网页和各个服务之间传递请求，我用 Spring Boot 做的。","Services":"服务","Small services automate the purchasing from suppliers.":"几个小服务自动向供应商采购。","Storage":"存储","It all runs on AWS. Files sit in S3 Intelligent-Tiering.":"全部运行在 AWS 上，文件放在 S3 智能分层里。",
+"Show up":"来参加","It was planned around beginners.":"活动专门为新手设计。","Learn":"学一点","There were workshops on Git and APIs.":"有 Git 和 API 的工作坊。","Build":"做出来","Everyone had 14 days to make something.":"每个人有 14 天做一个作品。",
+"A call":"来电","A customer call or a live chat comes in.":"客户打来电话，或者发起在线聊天。","Sorting":"分拣","RabbitMQ sorts calls by topic and by how urgent they are.":"RabbitMQ 按主题和紧急程度给来电分类。","An answer":"得到回答","The call goes where it should. Live chat can reply on its own.":"来电送到该去的地方，在线聊天可以自动回复。",
+"The start screen. Students pick an interviewer and a field, and can add a resume.":"开始界面。学生选择面试官和行业，也可以放上简历。","In the interview. The board shows the question and what the student said. The lamp shows whose turn it is.":"面试中。板子上显示问题和学生说的话，灯提示轮到谁说。","Screens from demo mode, with a sample answer. The app is in Chinese because students practice in Chinese.":"截图来自演示模式，用的是示例回答。界面是中文，因为学生练的就是中文。",
+"House of Panache":"House of Panache","The front page, made to look like an old newspaper.":"首页，做成了旧报纸的样子。","The studio. Your closet is on the left, the stylist is in the middle, and your style card is on the right.":"工作台。左边是你的衣柜，中间是造型师，右边是你的风格卡。","Screens from the team project.":"截图来自团队项目。",
+"You found my cat!":"你找到我的小猫了！","Lace collar day.":"今天戴蕾丝领。","Mid meow.":"喵到一半。","A very big yawn.":"一个大大的哈欠。","Reaching for a snack.":"伸手要零食。","The good side.":"最好看的侧脸。","Not amused.":"不太高兴。","This one plays on every page.":"每一页都有它在玩。",
+"Notes":"便签","Time of day":"时间","Day":"白天","Dusk":"黄昏","Night":"夜晚","Sound":"声音","Close":"关闭","Pages":"页面","Previous page":"上一页","Next page":"下一页","Welcome":"欢迎","Language":"语言","My cat. See cat photos":"我的小猫。看小猫照片","Farah in a white headband and a light blue Columbia jacket, in front of warm lights":"Farah 戴着白色发带，穿着浅蓝色哥大外套，身后是暖暖的灯光",
+"See more of VR interview simulator":"看更多 VR 面试模拟器","See more of House of Panache":"看更多 House of Panache"};
+// Every piece of text is looked up in the list above. New text is caught as the page changes.
+let lang='en';const mem=new WeakMap(),toZh=k=>{if(Object.hasOwn(ZH,k))return ZH[k];const m=k.match(/^Page (\d+) of (\d+)$/);return m?`第 ${m[1]} 页，共 ${m[2]} 页`:null};
+const trText=n=>{const o=mem.get(n),v=n.data;if(lang==='en'){if(o&&v===o.zh)n.data=o.en;return}if(o&&v===o.zh)return;const k=v.trim(),z=k&&toZh(k);if(!z)return;const t=v.replace(k,()=>z);mem.set(n,{en:v,zh:t});if(t!==v)n.data=t};
+const trAttr=(e,a)=>{const v=e.getAttribute(a);if(!v)return;const o=mem.get(e)||{},p=o[a];if(lang==='en'){if(p&&v===p.zh)e.setAttribute(a,p.en);return}if(p&&v===p.zh)return;const z=toZh(v);if(!z)return;o[a]={en:v,zh:z};mem.set(e,o);if(z!==v)e.setAttribute(a,z)};
+const trAll=root=>{if(root.nodeType===3){if(!root.parentElement?.closest('script,style,#lang'))trText(root);return}if(root.nodeType!==1||root.closest('script,style,svg,#langm'))return;const w=document.createTreeWalker(root,5,{acceptNode:n=>n.nodeType===1&&n.matches('script,style,svg,#langm')?2:1});for(let n=root;n;n=w.nextNode()){if(n.nodeType===3){if(!n.parentElement.closest('#lang'))trText(n)}else{trAttr(n,'aria-label');trAttr(n,'alt')}}};
+new MutationObserver(l=>{if(lang==='zh')for(const m of l){if(m.type==='childList')m.addedNodes.forEach(trAll);else if(m.type==='characterData')trAll(m.target);else trAttr(m.target,m.attributeName)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt']});
+const setLang=(l,keep)=>{lang=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';trAll(document.body);document.title=l==='zh'?'小鹿歌谷，Farah Song 的个人网站':'Fawnsong Hollow, by Farah Song';$('#langb span').textContent=l==='zh'?'中文':'English';$$('#langm button').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===l));if(!keep)try{const u=new URL(location.href);l==='zh'?u.searchParams.set('lang','zh'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}};
+const langOpen=v=>{$('#langm').hidden=!v;$('#langb').setAttribute('aria-expanded',v);if(v)$('#langm [aria-checked=true]').focus()};
+$('#langb').onclick=()=>langOpen($('#langm').hidden);$('#langm').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){setLang(b.dataset.lang);langOpen(false);$('#langb').focus()}};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lang'))langOpen(false)});$('#lang').addEventListener('keydown',e=>{if($('#langm').hidden)return;if(e.key==='Escape'){langOpen(false);$('#langb').focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const b=$$('#langm button');b[(b.indexOf(document.activeElement)+1)%2].focus()}else return;e.preventDefault();e.stopPropagation()});
+if(/[?&]lang=zh/.test(location.search))setLang('zh',true);
 /* ---------- Drawings. Every sheet is an original ink and gouache drawing, cut out later. ---------- */
 let seed=11;const rnd=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*seed/2147483647};
 const INK='#22160c',CUT='#f2deab';
